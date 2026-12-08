@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:traccar_manager/main.dart';
 
 class ErrorScreen extends StatefulWidget {
