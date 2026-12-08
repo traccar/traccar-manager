@@ -156,7 +156,10 @@ class _MainScreenState extends State<MainScreen> {
     if (initialMessage != null) {
       final eventId = initialMessage.data['eventId'];
       if (eventId != null) {
-        url = '$url/event/$eventId';
+        url = Uri.parse('$url/event/$eventId').replace(queryParameters: {
+          'deviceId': initialMessage.data['deviceId'],
+          'eventTime': initialMessage.data['eventTime'],
+        }).toString();
       }
     }
 
@@ -176,7 +179,10 @@ class _MainScreenState extends State<MainScreen> {
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       final eventId = message.data['eventId'];
       if (eventId != null) {
-        _loadUrl(Uri.parse('${_getUrl()}/event/$eventId'));
+        _loadUrl(Uri.parse('${_getUrl()}/event/$eventId').replace(queryParameters: {
+          'deviceId': message.data['deviceId'],
+          'eventTime': message.data['eventTime'],
+        }));
       }
     });
     try {
