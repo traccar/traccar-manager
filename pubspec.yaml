@@ -21,7 +21,7 @@ dependencies:
   material_ui: ^1.13.0
   path_provider: ^2.1.6
   permission_handler: ^13.0.2
-  rate_my_app: ^2.4.2
+  rate_my_app: ^3.0.0
   share_plus: ^13.3.1
   shared_preferences: ^2.5.5
   shared_preferences_android: ^2.5.3
